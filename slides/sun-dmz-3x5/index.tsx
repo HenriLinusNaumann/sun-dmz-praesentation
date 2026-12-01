@@ -34,8 +34,8 @@ const BOX_VEIL = 'color-mix(in srgb, var(--osd-bg) 65%, transparent)';
 const MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
 // Reihenfolge der Vortragenden (Fußzeile und Cover)
-const S1 = 'Patrick Straub';
-const S2 = 'Jonas Probst';
+const S1 = 'Jonas Probst';
+const S2 = 'Patrick Straub';
 const S3 = 'Henri Naumann';
 
 // ── Bausteine ───────────────────────────────────────────────────────────────
@@ -694,13 +694,13 @@ export const meta: SlideMeta = {
 };
 
 export const notes: (string | undefined)[] = [
-  `PATRICK · 0:00 bis 0:40
+  `JONAS · 0:00 bis 0:40
 
-Guten Tag zusammen. Wir sind Patrick, Jonas und Henri, und wir stellen unseren Programmentwurf im Modul Sichere Unternehmensnetzwerke vor: Aufbau und Sicherheitsüberprüfung einer DMZ.
+Guten Tag zusammen. Wir sind Jonas, Patrick und Henri, und wir stellen unseren Programmentwurf im Modul Sichere Unternehmensnetzwerke vor: Aufbau und Sicherheitsüberprüfung einer DMZ.
 
-Wir haben ein komplettes Unternehmensnetz nachgebaut, abgesichert und danach selbst angegriffen. Ich erkläre zuerst das Ziel und die Architektur. Jonas zeigt danach die einzelnen Sicherheitsmechanismen. Und Henri führt durch die drei Angriffe und das Ergebnis.`,
+Wir haben ein komplettes Unternehmensnetz nachgebaut, abgesichert und danach selbst angegriffen. Ich erkläre zuerst das Ziel und die Architektur. Patrick zeigt danach die einzelnen Sicherheitsmechanismen. Und Henri führt durch die drei Angriffe und das Ergebnis.`,
 
-  `PATRICK · 0:40 bis 1:45
+  `JONAS · 0:40 bis 1:45
 
 Ausgangspunkt ist ein Zielkonflikt. Eine geschäftskritische Webanwendung muss rund um die Uhr erreichbar sein. Aber jede Öffnung nach außen ist auch ein mögliches Einfallstor.
 
@@ -710,7 +710,7 @@ Eine reine Abwehr am Netzrand reicht dafür nicht aus. Unser Konzept deckt drei 
 
 Daraus folgt unser Erfolgskriterium: Jeder Angriff muss abgewehrt werden, und er muss im SIEM nachvollziehbar erfasst sein. Daran messen wir am Ende unser Ergebnis.`,
 
-  `PATRICK · 1:45 bis 2:50
+  `JONAS · 1:45 bis 2:50
 
 Das wichtigste Prinzip dahinter ist Defense in Depth. Ein Angreifer braucht nur eine einzige Lücke. Wir als Verteidiger müssen alle Wege absichern. Deshalb verlassen wir uns nie auf eine einzelne Komponente.
 
@@ -720,7 +720,7 @@ Selbst wenn die DMZ kompromittiert wird, steht vor dem Backend noch eine zweite 
 
 Versagt also eine Schicht, fängt die nächste den Angriff ab oder begrenzt zumindest den Schaden.`,
 
-  `PATRICK · 2:50 bis 3:55
+  `JONAS · 2:50 bis 3:55
 
 Das zweite Prinzip ist Default Deny, zusammen mit Least Privilege. Grundsätzlich ist alles verboten. Freigegeben wird nur, was für die Aufgabe wirklich nötig ist.
 
@@ -730,7 +730,7 @@ Wichtig sind die letzten beiden Zeilen: Der Webserver selbst darf keine Logs ans
 
 Dazu kommt Isolation: Jede Zone hat ein eigenes Subnetz über Punkt-zu-Punkt-Verbindungen. Wir verwenden keine VLAN-Trunks, deshalb ist VLAN-Hopping ausgeschlossen.`,
 
-  `PATRICK · 3:55 bis 5:00 · ÜBERGABE AN JONAS
+  `JONAS · 3:55 bis 5:00 · ÜBERGABE AN PATRICK
 
 So sieht das Ganze als Netz aus. Links sind das Internet und das Remote-Office, das über WireGuard verschlüsselt angebunden ist. Beide treffen auf die Edge-Firewall.
 
@@ -738,11 +738,11 @@ Die Punkte sind Pakete: grün ist HTTPS, cyan der VPN-Verkehr, gelb sind Alarme.
 
 Das sind zehn Container, gestartet mit Docker und Containerlab, alle auf einer einzigen Debian-VM. Zusammen brauchen sie unter 700 Mebibyte Arbeitsspeicher. Den größten Teil davon, rund 585, braucht allein das SIEM. Genau deshalb haben wir bei allen anderen Komponenten auf schlanke Images geachtet, meistens Alpine Linux.
 
-Wie diese Komponenten im Detail arbeiten, zeigt Ihnen jetzt Jonas.`,
+Wie diese Komponenten im Detail arbeiten, zeigt Ihnen jetzt Patrick.`,
 
-  `JONAS · 5:00 bis 6:00
+  `PATRICK · 5:00 bis 6:00
 
-Danke, Patrick. Ich gehe die Schichten von außen nach innen durch und beginne mit den Firewalls.
+Danke, Jonas. Ich gehe die Schichten von außen nach innen durch und beginne mit den Firewalls.
 
 Beide laufen mit iptables und folgen demselben Grundsatz. Die erste Zeile setzt die Standardregel auf DROP. Die zweite ist die Stateful Inspection: Antwortpakete kommen nur durch, wenn es vorher eine erlaubte Verbindung gab.
 
@@ -750,7 +750,7 @@ Auf der Edge-Firewall endet außerdem der WireGuard-Tunnel. Nach dem Entschlüss
 
 Die Backend-Firewall ist noch enger: Sensoren dürfen nur Syslog auf UDP 514 schicken, und das Client-Netz darf das Dashboard abrufen. Jeder weitere Verkehr wird verworfen.`,
 
-  `JONAS · 6:00 bis 7:00
+  `PATRICK · 6:00 bis 7:00
 
 Port 443 muss für Kunden offen sein. Für die Firewall sieht eine SQL-Injection dort aus wie ein normaler Besuch, denn der Inhalt ist verschlüsselt.
 
@@ -760,7 +760,7 @@ Bei einer SQL-Injection schlägt zuerst Regel 942100 an, über die Bibliothek li
 
 Ans SIEM melden wir bewusst nur echte Blockierungen. Sonst würde zum Beispiel schon jeder direkte Aufruf über die IP-Adresse einen Fehlalarm erzeugen.`,
 
-  `JONAS · 7:00 bis 8:05
+  `PATRICK · 7:00 bis 8:05
 
 Die nächste Schicht ist Snort, und zwar als Inline-NIPS. Das bedeutet, Snort bekommt keine Kopie des Verkehrs, sondern sitzt mitten in der Leitung. Jedes Paket zwischen Edge-Firewall und DMZ-Switch muss durch.
 
@@ -770,7 +770,7 @@ Wir haben vier eigene Regeln geschrieben. Alle benutzen drop und nicht alert: Si
 
 Zwei Einschränkungen sind dabei zu nennen. Die SSH-Regel verwirft schon das allererste SYN. Das ist für den Nachweis im Labor gewollt, produktiv bräuchte man einen Schwellenwert oder ein eigenes Management-Netz. Und Regel vier greift nur bei unverschlüsseltem HTTP, weil Snort in TLS nicht hineinsehen kann. Dafür haben wir die WAF.`,
 
-  `JONAS · 8:05 bis 9:00
+  `PATRICK · 8:05 bis 9:00
 
 Eine technische Herausforderung bestand in folgendem Verhalten: Ping durch Snort funktionierte, aber HTTPS lief immer in einen Timeout.
 
@@ -780,7 +780,7 @@ Gelöst haben wir das mit drei Einstellungen. Snaplen auf 10000. Das Checksum-Of
 
 Damit läuft HTTPS sauber durch das Inline-NIPS.`,
 
-  `JONAS · 9:00 bis 10:00 · ÜBERGABE AN HENRI
+  `PATRICK · 9:00 bis 10:00 · ÜBERGABE AN HENRI
 
 Blocken allein reicht nicht, wir wollen es auch sehen. Würden die Logs lokal liegen, hätte niemand den Überblick. Und ein Angreifer könnte nach einer Übernahme seine Spuren löschen.
 
@@ -792,7 +792,7 @@ Damit steht die Architektur. Wie sie sich unter realen Angriffen verhält, zeigt
 
   `HENRI · 10:00 bis 11:05
 
-Danke, Jonas. Wir haben unser Netz mit einer dreistufigen Angriffskette nach MITRE ATT&CK getestet: Aufklärung, Erstzugriff und Ausbreitung. Jede Phase kommt aus einem anderen Netz und trifft eine andere Schicht.
+Danke, Patrick. Wir haben unser Netz mit einer dreistufigen Angriffskette nach MITRE ATT&CK getestet: Aufklärung, Erstzugriff und Ausbreitung. Jede Phase kommt aus einem anderen Netz und trifft eine andere Schicht.
 
 Phase 1 beginnt innen. Wir nehmen an, ein Arbeitsplatzrechner ist übernommen und scannt den SSH-Port des Reverse-Proxys. Die Edge-Firewall lässt das durch, denn SSH ist aus dem Client-Netz für die Wartung erlaubt. Hier greift also die zweite Schicht: Snort verwirft das SYN-Paket.
 
@@ -820,7 +820,7 @@ Die Pakete kommen durch den Tunnel an der Edge-Firewall an, werden entschlüssel
 
 Beim Angreifer bricht der Aufruf mit einem Timeout ab.
 
-Der tcpdump auf wg0, den Jonas erwähnt hat, meldet drei Einträge: das erste SYN und zwei automatische Wiederholungen innerhalb der drei Sekunden.
+Der tcpdump auf wg0, den Patrick erwähnt hat, meldet drei Einträge: das erste SYN und zwei automatische Wiederholungen innerhalb der drei Sekunden.
 
 Ein gültiger VPN-Zugang heißt bei uns also nicht, dass man überall hinkommt.`,
 

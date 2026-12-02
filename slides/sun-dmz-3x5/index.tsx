@@ -345,7 +345,7 @@ const Rechte: Page = () => (
       <Cell c={RED}>gesperrt</Cell>
 
       <Cell c={TEXT}>Client-Netz</Cell>
-      <Cell c={GREEN}>Proxy, Port 80, 443 und 22</Cell>
+      <Cell c={GREEN}>Proxy, Port 80 und 443</Cell>
       <Cell>eigene Zone</Cell>
       <Cell c={GREEN}>SIEM-Dashboard</Cell>
 

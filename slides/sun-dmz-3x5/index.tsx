@@ -340,12 +340,12 @@ const Rechte: Page = () => (
       <Cell c={RED}>gesperrt</Cell>
 
       <Cell c={VPN}>VPN (Remote-Office)</Cell>
-      <Cell c={GREEN}>erlaubt</Cell>
+      <Cell c={GREEN}>Proxy, Port 80 und 443</Cell>
       <Cell c={GREEN}>erlaubt</Cell>
       <Cell c={RED}>gesperrt</Cell>
 
       <Cell c={TEXT}>Client-Netz</Cell>
-      <Cell c={GREEN}>Port 80, 443 und 22</Cell>
+      <Cell c={GREEN}>Proxy, Port 80, 443 und 22</Cell>
       <Cell>eigene Zone</Cell>
       <Cell c={GREEN}>SIEM-Dashboard</Cell>
 
@@ -632,7 +632,7 @@ const Phase3: Page = () => (
     </Row>
     <div>
       <Panel t="Angreifer: Zugriff aus dem VPN auf das Backend" c={RED}>
-        <div>$ wget --timeout=3 http://10.0.50.10</div>
+        <div>$ wget --timeout=4 http://10.0.50.10</div>
         <div style={{ color: MUTED }}>wget: download timed out</div>
       </Panel>
       <Panel t="SIEM: 3 Einträge (SYN und 2 Retransmissions)" c={SIEM}>
@@ -724,7 +724,7 @@ Versagt also eine Schicht, fängt die nächste den Angriff ab oder begrenzt zumi
 
 Das zweite Prinzip ist Default Deny, zusammen mit Least Privilege. Grundsätzlich ist alles verboten. Freigegeben wird nur, was für die Aufgabe wirklich nötig ist.
 
-In der Tabelle sieht man das gut. Aus dem Internet kommt man ausschließlich auf den Reverse-Proxy, und nur über Port 80 und 443. Wer im VPN ist, darf in die DMZ und ins Client-Netz, aber nicht ins Backend.
+In der Tabelle sieht man das gut. Aus dem Internet kommt man ausschließlich auf den Reverse-Proxy, und nur über Port 80 und 443. Wer im VPN ist, kommt ebenfalls nur über den Reverse-Proxy an die Webanwendung, nicht direkt an den Webserver, darf ins Client-Netz, aber nicht ins Backend.
 
 Wichtig sind die letzten beiden Zeilen: Der Webserver selbst darf keine Logs ans SIEM schicken, nur WAF und NIPS dürfen das. Würde jemand den Webserver übernehmen, könnte er das SIEM sonst mit gefälschten Meldungen fluten.
 
@@ -820,7 +820,7 @@ Die Pakete kommen durch den Tunnel an der Edge-Firewall an, werden entschlüssel
 
 Beim Angreifer bricht der Aufruf mit einem Timeout ab.
 
-Der tcpdump auf wg0, den Patrick erwähnt hat, meldet drei Einträge: das erste SYN und zwei automatische Wiederholungen innerhalb der drei Sekunden.
+Der tcpdump auf wg0, den Patrick erwähnt hat, meldet drei Einträge: das erste SYN und zwei automatische Wiederholungen, nach einer und nach drei Sekunden, weil TCP die Wartezeit jedes Mal verdoppelt. Deshalb läuft der Test mit vier Sekunden Timeout.
 
 Ein gültiger VPN-Zugang heißt bei uns also nicht, dass man überall hinkommt.`,
 
